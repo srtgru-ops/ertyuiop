@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24224c">
+  <meta name="description" content="مؤسسة الريادة البصرية — نصنع هويات بصرية راسخة، حيث ينتهي الاجتهاد ويبدأ القانون.">
+  <title>مؤسسة الريادة البصرية | Visual Leadership</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#24224c;
+      --navy-2:#191831;
+      --navy-3:#302e60;
+      --beige:#d2b890;
+      --beige-2:#eadcc6;
+      --paper:#f8f5ef;
+      --white:#fff;
+      --ink:#242238;
+      --muted:#706d7d;
+      --line:rgba(36,34,76,.13);
+      --shadow:0 28px 80px rgba(28,27,56,.15);
+      --radius:30px;
+      --container:min(1200px,calc(100% - 40px));
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Tajawal",Arial,sans-serif;line-height:1.8;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    ::selection{background:var(--beige);color:var(--navy)}
+    .container{width:var(--container);margin-inline:auto}
+    .section{padding:110px 0;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;font-size:.92rem;margin-bottom:15px}
+    .eyebrow::before{content:"";width:36px;height:2px;border-radius:10px;background:var(--beige)}
+    .title{font-size:clamp(2.1rem,5.2vw,4.8rem);line-height:1.12;letter-spacing:-.05em;color:var(--navy);margin:0}
+    .title span{color:var(--beige)}
+    .lead{max-width:720px;color:var(--muted);font-size:1.12rem;margin:20px 0 0}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    /* Header */
+    .header{position:fixed;z-index:1000;inset:0 0 auto;transition:.3s ease}
+    .header.scrolled{background:rgba(25,24,49,.94);backdrop-filter:blur(17px);box-shadow:0 12px 34px rgba(0,0,0,.15);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:13px;color:#fff;flex-shrink:0}
+    .brand-mark{width:66px;height:46px;object-fit:contain;filter:drop-shadow(0 7px 16px rgba(0,0,0,.18))}
+    .brand-copy strong{display:block;font-size:1.07rem;line-height:1.15}
+    .brand-copy small{display:block;color:rgba(255,255,255,.64);font-size:.68rem;letter-spacing:.16em;margin-top:4px}
+    .links{display:flex;align-items:center;gap:28px;color:rgba(255,255,255,.82);font-weight:600}
+    .links a{transition:.25s ease;position:relative}
+    .links a:not(.nav-cta)::after{content:"";position:absolute;right:0;bottom:-8px;width:0;height:2px;background:var(--beige);transition:.25s}
+    .links a:hover{color:#fff}
+    .links a:hover::after{width:100%}
+    .nav-cta{background:var(--beige);color:var(--navy)!important;padding:10px 22px;border-radius:100px;font-weight:900}
+    .menu{display:none;width:47px;height:47px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:50%;color:#fff;align-items:center;justify-content:center}
+
+    /* Hero */
+    .hero{min-height:100svh;background:var(--navy-2);color:#fff;position:relative;overflow:hidden;display:grid;align-items:center;padding:145px 0 70px;isolation:isolate}
+    .hero::before{content:"";position:absolute;width:780px;height:780px;right:-320px;top:-280px;background:radial-gradient(circle,rgba(210,184,144,.22),transparent 67%);z-index:-1}
+    .hero::after{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:70px;align-items:center}
+    .hero-copy{position:relative;z-index:2}
+    .hero-logo{width:min(370px,76vw);margin-bottom:34px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.18))}
+    .hero-kicker{display:flex;align-items:center;gap:12px;color:var(--beige-2);font-weight:700;margin-bottom:14px}
+    .hero-kicker::before{content:"";width:42px;height:1px;background:var(--beige)}
+    .hero h1{font-size:clamp(2.75rem,6vw,6rem);line-height:1.05;letter-spacing:-.055em;margin:0;font-weight:900}
+    .hero h1 span{display:block;color:var(--beige);font-size:.52em;line-height:1.4;margin-top:17px;font-weight:600}
+    .hero p{max-width:650px;color:rgba(255,255,255,.72);font-size:1.12rem;margin:25px 0 32px}
+    .actions{display:flex;flex-wrap:wrap;gap:13px}
+    .btn{min-height:56px;padding:0 27px;border-radius:100px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:900;transition:.25s ease}
+    .btn-primary{background:var(--beige);color:var(--navy);box-shadow:0 18px 36px rgba(210,184,144,.22)}
+    .btn-primary:hover{transform:translateY(-3px);background:var(--beige-2)}
+    .btn-ghost{border-color:rgba(255,255,255,.26);color:#fff;background:rgba(255,255,255,.05)}
+    .btn-ghost:hover{background:rgba(255,255,255,.1)}
+    .hero-visual{position:relative;min-height:610px}
+    .hero-photo{height:610px;width:100%;object-fit:cover;border-radius:42px 42px 190px 42px;box-shadow:0 42px 110px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.13)}
+    .hero-visual::before{content:"";position:absolute;right:-20px;bottom:-22px;width:72%;height:70%;border:1px solid rgba(210,184,144,.45);border-radius:42px 42px 190px 42px;z-index:-1}
+    .hero-stamp{position:absolute;right:-42px;bottom:44px;width:150px;height:150px;border-radius:50%;background:var(--beige);color:var(--navy);display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.35;box-shadow:0 24px 60px rgba(0,0,0,.24);border:9px solid var(--navy-2)}
+    .scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:.78rem;color:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;gap:8px}
+    .scroll-cue i{width:1px;height:28px;background:linear-gradient(var(--beige),transparent)}
+
+    /* Basmalah */
+    .basmalah{padding:52px 0;background:#fff;border-bottom:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
+    .basmalah img{width:68px;margin:0 auto 14px;opacity:.13}
+    .basmalah p{margin:0;color:var(--navy);font-weight:800;font-size:clamp(1.45rem,3vw,2.25rem)}
+
+    /* Story */
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .story-image{position:relative}
+    .story-image img{border-radius:34px;box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover}
+    .story-image::after{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--beige);border-radius:34px;z-index:-1}
+    .story-text p{color:var(--muted);font-size:1.08rem;margin:22px 0 0}
+    .story-highlight{margin-top:28px;padding:22px 24px;border-right:4px solid var(--beige);background:#fff;border-radius:17px;color:var(--navy);font-weight:800;box-shadow:0 15px 45px rgba(36,34,76,.07)}
+
+    /* Services */
+    .services{background:#fff}
+    .services-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:52px}
+    .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .service{position:relative;min-height:285px;padding:38px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#fff,var(--paper));overflow:hidden;transition:.3s ease}
+    .service:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(210,184,144,.65)}
+    .service-no{font-size:4.8rem;line-height:1;color:rgba(36,34,76,.07);font-weight:900;position:absolute;left:24px;top:22px}
+    .service h3{font-size:1.55rem;line-height:1.35;color:var(--navy);margin:0 0 14px;max-width:78%}
+    .service .concept{font-weight:800;color:var(--beige);margin-bottom:11px}
+    .service p{margin:0;color:var(--muted)}
+
+    /* Quote */
+    .manifesto{min-height:68svh;background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;overflow:hidden;position:relative;padding:90px 0}
+    .manifesto::before{content:"";position:absolute;left:-120px;top:50%;transform:translateY(-50%);width:520px;height:520px;background:url("assets/mark-gold.png") center/contain no-repeat;opacity:.055}
+    .manifesto blockquote{margin:0 auto;max-width:980px;font-size:clamp(2rem,5vw,5.2rem);font-weight:800;line-height:1.55;letter-spacing:-.045em;position:relative}
+    .manifesto blockquote span{color:var(--beige)}
+
+    /* Foundations */
+    .foundations-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+    .foundation{background:#fff;border-radius:24px;padding:30px 25px;border:1px solid var(--line);box-shadow:0 15px 45px rgba(36,34,76,.06);position:relative;overflow:hidden}
+    .foundation::after{content:"";position:absolute;left:-35px;bottom:-35px;width:100px;height:100px;background:var(--beige);border-radius:50%;opacity:.12}
+    .foundation b{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:var(--navy);color:var(--beige);margin-bottom:21px}
+    .foundation h3{margin:0 0 13px;color:var(--navy);font-size:1.25rem}
+    .foundation p{margin:0;color:var(--muted);font-size:.96rem}
+
+    /* Portfolio */
+    .portfolio{background:#fff;padding-bottom:120px}
+    .portfolio-intro{padding-bottom:58px}
+    .work-list{display:grid;gap:34px}
+    .work{display:grid;grid-template-columns:1.25fr .75fr;min-height:520px;border:1px solid var(--line);border-radius:34px;overflow:hidden;background:var(--paper);box-shadow:0 20px 65px rgba(36,34,76,.08)}
+    .work:nth-child(even){grid-template-columns:.75fr 1.25fr}
+    .work:nth-child(even) .work-image{order:2}
+    .work-image{position:relative;overflow:hidden;background:#eee}
+    .work-image img{width:100%;height:100%;object-fit:cover;transition:transform .65s ease}
+    .work:hover .work-image img{transform:scale(1.025)}
+    .work-open{position:absolute;left:20px;bottom:20px;width:52px;height:52px;border:0;border-radius:50%;background:rgba(25,24,49,.9);color:#fff;font-size:1.3rem;display:grid;place-items:center;backdrop-filter:blur(8px)}
+    .work-info{padding:50px;display:flex;flex-direction:column;justify-content:center;position:relative}
+    .work-index{font-weight:900;color:var(--beige);font-size:.9rem;letter-spacing:.15em}
+    .work-info h3{margin:9px 0 17px;color:var(--navy);font-size:clamp(2rem,4vw,3.45rem);line-height:1.1;letter-spacing:-.04em}
+    .work-info p{margin:0;color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+    .tags span{font-size:.82rem;padding:7px 12px;border-radius:100px;background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:700}
+
+    /* Contact */
+    .contact{background:var(--navy-2);color:#fff;overflow:hidden}
+    .contact::before{content:"";position:absolute;right:-170px;bottom:-210px;width:620px;height:620px;background:radial-gradient(circle,rgba(210,184,144,.2),transparent 67%)}
+    .contact-grid{display:grid;grid-template-columns:1fr .9fr;gap:70px;align-items:center;position:relative}
+    .contact .eyebrow,.contact .title{color:#fff}
+    .contact .lead{color:rgba(255,255,255,.68)}
+    .contact-cards{display:grid;gap:12px;margin-top:32px}
+    .contact-card{display:flex;align-items:center;gap:15px;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.045);transition:.25s}
+    .contact-card:hover{background:rgba(255,255,255,.08);border-color:rgba(210,184,144,.5)}
+    .contact-card i{width:43px;height:43px;border-radius:14px;background:var(--beige);color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:900}
+    .contact-card small{display:block;color:rgba(255,255,255,.56);line-height:1.2}
+    .contact-card strong{display:block;margin-top:4px}
+    .contact-logo-wrap{min-height:480px;border-radius:36px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));display:grid;place-items:center;position:relative;overflow:hidden}
+    .contact-logo-wrap::before{content:"";position:absolute;inset:20px;border:1px solid rgba(210,184,144,.24);border-radius:27px}
+    .contact-logo-wrap img{width:min(390px,77%);filter:drop-shadow(0 24px 38px rgba(0,0,0,.22));position:relative;z-index:2}
+    footer{background:#111025;color:rgba(255,255,255,.58);padding:24px 0;font-size:.88rem}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+
+    /* Modal */
+    .modal{position:fixed;z-index:2000;inset:0;background:rgba(9,9,20,.92);display:none;place-items:center;padding:25px;backdrop-filter:blur(12px)}
+    .modal.open{display:grid}
+    .modal img{max-width:min(1400px,96vw);max-height:90vh;border-radius:18px;box-shadow:0 30px 100px #000}
+    .modal-close{position:fixed;top:22px;left:22px;width:48px;height:48px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:50%;font-size:1.35rem}
+
+    @media (max-width:1050px){
+      .links{gap:18px;font-size:.9rem}
+      .hero-grid,.story-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-copy{max-width:760px}
+      .hero-visual{min-height:500px}
+      .hero-photo{height:500px}
+      .story-grid{gap:55px}
+      .foundations-grid{grid-template-columns:repeat(2,1fr)}
+      .work,.work:nth-child(even){grid-template-columns:1fr}
+      .work:nth-child(even) .work-image{order:0}
+      .work-image{min-height:430px}
+      .contact-logo-wrap{min-height:400px}
+    }
+    @media (max-width:800px){
+      .section{padding:82px 0}
+      .links{position:fixed;inset:0;background:rgba(25,24,49,.98);display:flex;flex-direction:column;justify-content:center;gap:28px;font-size:1.25rem;transform:translateX(100%);transition:.32s ease}
+      .links.open{transform:none}
+      .menu{display:flex;z-index:2}
+      .brand-copy{display:none}
+      .hero{padding-top:125px}
+      .hero-grid{gap:46px}
+      .hero-logo{width:270px}
+      .hero-visual{min-height:390px}
+      .hero-photo{height:390px;border-radius:30px 30px 120px 30px}
+      .hero-stamp{width:115px;height:115px;right:-10px;bottom:22px;font-size:.82rem;border-width:7px}
+      .services-head{display:block}
+      .services-grid{grid-template-columns:1fr}
+      .foundations-grid{grid-template-columns:1fr}
+      .work-image{min-height:310px}
+      .work-info{padding:34px 28px}
+      .footer-inner{flex-direction:column;text-align:center}
+    }
+    @media (max-width:520px){
+      :root{--container:min(100% - 24px,1200px)}
+      .nav{height:76px}
+      .brand-mark{width:58px}
+      .hero{padding:110px 0 60px;min-height:auto}
+      .hero h1{font-size:2.7rem}
+      .hero p{font-size:1rem}
+      .btn{width:100%}
+      .hero-visual{min-height:320px}
+      .hero-photo{height:320px}
+      .story-image::after{display:none}
+      .service{padding:30px 25px}
+      .service h3{max-width:90%}
+      .work-image{min-height:235px}
+      .work-info{padding:31px 23px}
+      .contact-logo-wrap{min-height:310px}
+    }
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="الرئيسية">
+        <img class="brand-mark" src="assets/mark-gold.png" alt="شعار مؤسسة الريادة البصرية">
+        <span class="brand-copy"><strong>مؤسسة الريادة البصرية</strong><small>VISUAL LEADERSHIP</small></span>
+      </a>
+      <nav class="links" id="links" aria-label="القائمة الرئيسية">
+        <a href="#story">قصتنا</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#foundations">منهجيتنا</a>
+        <a href="#portfolio">أعمالنا</a>
+        <a class="nav-cta" href="#contact">ابدأ مشروعك</a>
+      </nav>
+      <button class="menu" id="menu" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <img class="hero-logo" src="assets/logo-gold.png" alt="مؤسسة الريادة البصرية - Visual Leadership">
+          <div class="hero-kicker">حيث ينتهي الاجتهاد.. ويبدأ القانون</div>
+          <h1>نصنع حضورًا بصريًا<span>يُرى، يُفهم، ويبقى في الذاكرة.</span></h1>
+          <p>نبني هويات العلامات على أسس هندسية وسيكولوجية وإدارية وتنافسية، لنحوّل الفكرة إلى نظام بصري متكامل يواكب السوق ويحافظ على أثره.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#portfolio">شاهد أعمالنا ←</a>
+            <a class="btn btn-ghost" href="#contact">تواصل معنا</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <img class="hero-photo" src="assets/hero.webp" alt="مقر مؤسسة الريادة البصرية">
+          <div class="hero-stamp">هوية<br>تُبنى<br>بقانون</div>
+        </div>
+      </div>
+      <div class="scroll-cue">اكتشف قصتنا<i></i></div>
+    </section>
+
+    <section class="basmalah" aria-label="بسم الله الرحمن الرحيم">
+      <img src="assets/mark-gold.png" alt="">
+      <p>بسم الله الرحمن الرحيم</p>
+    </section>
+
+    <section class="section" id="story">
+      <div class="container story-grid">
+        <div class="story-image reveal"><img src="assets/about.webp" alt="فريق مؤسسة الريادة البصرية"></div>
+        <div class="story-text reveal">
+          <div class="eyebrow">قصة مؤسسة الريادة البصرية</div>
+          <h2 class="title">من التسويق إلى بناء <span>الهوية</span></h2>
+          <p>بعد عقدٍ من العمل في عالم التسويق، وبين عشرات الحملات الإعلانية والتجارب مع مختلف الشركات، كنا نرى فكرة تتكرر في كل مرة: إعلانات قوية وميزانيات ضخمة وأفكار إبداعية لافتة، لكنها تمر سريعًا دون أن تترك أثرًا حقيقيًا في ذاكرة العميل.</p>
+          <p>أدركنا أن المشكلة لم تكن في التسويق ذاته، بل في ما يسبق التسويق؛ في الهوية البصرية التي تمنح العلامة حضورها وصوتها والانطباع الذي يبقى منها بعد كل إعلان.</p>
+          <div class="story-highlight">ومن هذا الإدراك وُلدت الريادة البصرية؛ لأن الهوية ليست مجرد تصميم، بل شعورٌ يعلق في الذاكرة وصورة تختصر قصة علامة كاملة.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="services-head reveal">
+          <div><div class="eyebrow">خدمات الريادة البصرية</div><h2 class="title">من الفكرة إلى نظام بصري <span>متكامل</span></h2></div>
+          <p class="lead">نبدأ من جوهر المشروع، ثم نبني كل عنصر بصري ليعمل ضمن منظومة واحدة واضحة ومتسقة وقابلة للتوسع.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service reveal"><span class="service-no">01</span><h3>بناء الأصول البصرية<br>الهوية من الصفر</h3><div class="concept">تحويل فكرة مشروعك إلى واقع مرئي ملموس.</div><p>تصميم هوية كاملة تشمل الشعار، الألوان، الخطوط، المطبوعات والتطبيقات الأساسية للعلامة.</p></article>
+          <article class="service reveal"><span class="service-no">02</span><h3>إعادة الهيكلة البصرية<br>تطوير الهوية</h3><div class="concept">ترقية هويتك الحالية إلى مستوى منافس واحترافي.</div><p>تحديث العناصر القائمة لتصبح أكثر عصرية واتساقًا وتوافقًا مع السوق والجمهور المستهدف.</p></article>
+          <article class="service reveal"><span class="service-no">03</span><h3>الإدارة التشغيلية<br>إدارة وتصميم المحتوى</h3><div class="concept">الحفاظ على نشاط علامتك وجاذبيتها باستمرار.</div><p>إدارة الحسابات الرقمية وتصميم المحتوى والمنشورات الشهرية ضمن هوية واضحة وموحدة.</p></article>
+          <article class="service reveal"><span class="service-no">04</span><h3>تطوير الكوادر<br>التدريب والتمكين</h3><div class="concept">تأهيل فريقك للمساهمة في النجاح البصري.</div><p>برامج تدريبية تمكّن الموظفين من إنتاج محتوى يطابق معايير الهوية ويحافظ على اتساقها.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <div class="container reveal"><blockquote>نصمم اليوم هويةً لا تنتهي صلاحيتها، لتبقى علامتكم <span>أيقونة ثابتة</span> في عالمٍ دائم التغيير.</blockquote></div>
+    </section>
+
+    <section class="section" id="foundations">
+      <div class="container">
+        <div class="eyebrow reveal">أسس تميز علامتكم معنا</div>
+        <h2 class="title reveal">لا نعتمد الذائقة وحدها؛<br>نبني الهوية على <span>أربعة أسس</span></h2>
+        <div class="foundations-grid">
+          <article class="foundation reveal"><b>01</b><h3>الأساس الهندسي</h3><p>نبني الهوية على قواعد رياضية وهندسية دقيقة تمنحها ثباتًا بصريًا، لتعمل بكفاءة على أي منصة أو مقاس دون فقدان قيمتها.</p></article>
+          <article class="foundation reveal"><b>02</b><h3>الأساس السيكولوجي</h3><p>نترجم أهداف العلامة إلى لغة بصرية تخاطب عقل العميل وتبني رابطًا عاطفيًا عميقًا ومستدامًا مع الجمهور.</p></article>
+          <article class="foundation reveal"><b>03</b><h3>الأساس الإداري</h3><p>نقدم نظامًا تشغيليًا متكاملًا ودليل هوية يضمن بقاء العلامة متسقة وقوية مهما تعددت استخداماتها.</p></article>
+          <article class="foundation reveal"><b>04</b><h3>الأساس التنافسي</h3><p>نصمم شخصية فريدة تتموضع بذكاء في السوق، فتبرز أمام المنافسين وتحافظ على حضورها في الصدارة.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <div class="portfolio-intro reveal">
+          <div class="eyebrow">أعمالنا في تصميم الهويات</div>
+          <h2 class="title">هويات صنعتها <span>الريادة البصرية</span></h2>
+          <p class="lead">المشاريع التالية هي نماذج من أعمال المؤسسة في بناء وتطوير الهويات البصرية وتطبيقاتها.</p>
+        </div>
+        <div class="work-list">
+          <article class="work reveal">
+            <div class="work-image"><img src="assets/serenitea.webp" alt="هوية SereniTea"><button class="work-open" data-image="assets/serenitea.webp" aria-label="تكبير المشروع">↗</button></div>
+            <div class="work-info"><span class="work-index">01 — BRAND IDENTITY</span><h3>SereniTea</h3><p>هوية تجمع هدوء الطبيعة وصرامة النظام، مزجت انسيابية ورقة الشاي بوقار الكوب في شعار هندسي يفيض بالنقاء والاتزان.</p><div class="tags"><span>استراتيجية الهوية</span><span>تصميم الشعار</span><span>التغليف</span></div></div>
+          </article>
+          <article class="work reveal">
+            <div class="work-image"><img src="assets/aureum.webp" alt="هوية AUREUM"><button class="work-open" data-image="assets/aureum.webp" aria-label="تكبير المشروع">↗</button></div>
+            <div class="work-info"><span class="work-index">02 — LUXURY IDENTITY</span><h3>AUREUM</h3><p>هوية للفخامة الخالدة تجمع عمق الكحلي ببريق الذهب، مع نظام بصري صارم يترجم أناقة التفاصيل وقيمة المقتنيات.</p><div class="tags"><span>هوية فاخرة</span><span>نظام بصري</span><span>مطبوعات</span></div></div>
+          </article>
+          <article class="work reveal">
+            <div class="work-image"><img src="assets/meek.webp" alt="هوية Meek"><button class="work-open" data-image="assets/meek.webp" aria-label="تكبير المشروع">↗</button></div>
+            <div class="work-info"><span class="work-index">03 — FEMININE IDENTITY</span><h3>Meek</h3><p>هوية رقيقة بطابع أنثوي معاصر، توظف الألوان الوردية والتفاصيل الناعمة لبناء تجربة متسقة عبر التغليف والمطبوعات.</p><div class="tags"><span>علامة أنثوية</span><span>تغليف</span><span>تطبيقات الهوية</span></div></div>
+          </article>
+          <article class="work reveal">
+            <div class="work-image"><img src="assets/flavorwave.webp" alt="هوية FlavorWave"><button class="work-open" data-image="assets/flavorwave.webp" aria-label="تكبير المشروع">↗</button></div>
+            <div class="work-info"><span class="work-index">04 — FOOD BRAND</span><h3>FlavorWave</h3><p>هوية تجمع حيوية الموج وطاقة اللهب، وتوازن بين الأزرق الواثق والبرتقالي المشتعل لتقديم علامة طعام سريعة وواضحة.</p><div class="tags"><span>مطاعم</span><span>تغليف المنتجات</span><span>محتوى بصري</span></div></div>
+          </article>
+          <article class="work reveal">
+            <div class="work-image"><img src="assets/aura.webp" alt="هوية AURA"><button class="work-open" data-image="assets/aura.webp" aria-label="تكبير المشروع">↗</button></div>
+            <div class="work-info"><span class="work-index">05 — CREATIVE IDENTITY</span><h3>AURA</h3><p>هوية فنية تمزج التراث والحداثة، تجمع دفء التراكوتا ببريق الذهب الخافت لتصنع تجربة بصرية ملهمة وغنية.</p><div class="tags"><span>قطاع إبداعي</span><span>هوية فنية</span><span>دليل هوية</span></div></div>
+          </article>
+          <article class="work reveal">
+            <div class="work-image"><img src="assets/fan.webp" alt="هوية Fan"><button class="work-open" data-image="assets/fan.webp" aria-label="تكبير المشروع">↗</button></div>
+            <div class="work-info"><span class="work-index">06 — BEAUTY IDENTITY</span><h3>Fan</h3><p>هوية جمالية هادئة تعتمد درجات البنفسجي الراقية، مع تطبيقات متكاملة للعبوات والمطبوعات والمواد التسويقية.</p><div class="tags"><span>تجميل</span><span>هوية منتجات</span><span>Packaging</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">ابدأ مشروعك معنا</div>
+          <h2 class="title">لنصنع لعلامتك<br><span>حضورًا لا يُنسى</span></h2>
+          <p class="lead">تواصل مع مؤسسة الريادة البصرية لبدء بناء الهوية أو تطويرها وإدارة حضورها البصري.</p>
+          <div class="contact-cards">
+            <a class="contact-card" href="https://wa.me/966506924390" target="_blank" rel="noopener"><i>و</i><span><small>واتساب واتصال</small><strong dir="ltr">050 692 4390</strong></span></a>
+            <a class="contact-card" href="mailto:AlriyadahV@gmail.com"><i>@</i><span><small>البريد الإلكتروني</small><strong dir="ltr">AlriyadahV@gmail.com</strong></span></a>
+            <a class="contact-card" href="https://x.com/VisualLead1" target="_blank" rel="noopener"><i>𝕏</i><span><small>حساب المؤسسة</small><strong dir="ltr">@VisualLead1</strong></span></a>
+          </div>
+        </div>
+        <div class="contact-logo-wrap reveal"><img src="assets/logo-gold.png" alt="شعار مؤسسة الريادة البصرية"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> مؤسسة الريادة البصرية. جميع الحقوق محفوظة.</span><span>Visual Leadership</span></div></footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="معاينة المشروع"><button class="modal-close" id="modalClose" aria-label="إغلاق">×</button><img id="modalImage" src="" alt="معاينة مشروع"></div>
+
+  <script>
+    const header=document.getElementById('header');
+    const menu=document.getElementById('menu');
+    const links=document.getElementById('links');
+    addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>30),{passive:true});
+    menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.textContent=open?'×':'☰';menu.setAttribute('aria-expanded',open)});
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    const modal=document.getElementById('modal'),modalImage=document.getElementById('modalImage');
+    document.querySelectorAll('.work-open').forEach(btn=>btn.addEventListener('click',()=>{modalImage.src=btn.dataset.image;modal.classList.add('open');document.body.style.overflow='hidden'}));
+    function closeModal(){modal.classList.remove('open');modalImage.src='';document.body.style.overflow=''}
+    document.getElementById('modalClose').addEventListener('click',closeModal);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+    addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
